@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-29",
+  "title": "v1.0.0 正式基线：斗技场止崩 + 战斗模拟精确化 + 内置一键更新",
+  "notes": "修复斗技场事件过场误判导致的 KeyError 闪退；合入战斗模拟修复（铃奈暴击追伤假胜率消除、104/134 技能实现与防空指针、41 敌人精确模拟与 prefab_id、替身池撤退策略优化、冷启动开局预留决赛预算）；新增语义化版本号、诊断包版本追踪与内置一键更新。",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.0/pcr-arena-helper-v1.0.0-win-x64.zip",
+  "sha256": "6DDCEBC4B9D46CB1204B39619EED9BF5FBBA66887B6E68A7F1F50A5F328CD611",
+  "size": 187716429,
+  "sim_sha256": "33ACEE653F5A4A31E381E910A1998F9AC70DD8303B513E52BC0124F43C0D07C3"
+}
