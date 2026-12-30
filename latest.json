@@ -1,10 +1,10 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "2026-12-30",
-  "title": "v1.0.2 更新器与模拟器稳定性修复：分离启动修复 + 统一目录自愈 + 更新职责解耦",
-  "notes": "## [1.0.2] - 2026-12-30\n\n### 修复\n- **在线更新器分离启动修复与回归固化**：移除导致 Windows PowerShell 5.1 静默秒退不执行替换脚本的 `DETACHED_PROCESS` 标志，改用 `CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW` 真实分离启动外部更新脚本；在 `pcr_updater_tests.py` 新增直走生产 `wait=False` `subprocess.Popen` 路径的端到端回归测试，杜绝仅测 `wait=True` 漏测假绿。\n- **战斗模拟引擎统一标准目录、配置漂移自愈与启动前完整性预检**：统一模拟器在线安装/更新落盘目录至 `<app_dir>\\pcrcalc\\server\\` 并强制同步落盘 `pcrcalc_config.json` 中的 `exe_path`；`_resolve_exe()` 优先挑选通过完整性预检的健康目录并在检测到旧配置漂移至残缺/不存在目录时自动自愈；`ensure_started()` 与 `pcrdawn_bridge.py` 启动前强制预检 `PCRCalculatorServer.exe`、`PCRCalculatorServer.dll` 与 `Data/StreamingAssets/dbdiff.sql` 等运行必需文件，缺失时拒绝拉起并给出清晰缺失清单与一键重装修复指引。\n\n### 调整\n- **主程序更新器与模拟器 `pcrcalc` 单 DLL 彻底解耦**：主程序在线更新与本地 ZIP 升级严格限定只更新 `公主连结助手.exe`、`_internal/` 与说明文档（`README.md`、`CHANGELOG.md`、`使用说明.txt`），拒绝仅含 DLL 的更新包并完全忽略旧包中夹带的零散 `pcrcalc/` 文件；模拟器完整替换统一归口 `sim_latest.json` 与一键安全更新器。\n\n---",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.2/pcr-arena-helper-v1.0.2-win-x64.zip",
-  "sha256": "732E70153CB6C871C0F2FD5F098D98ABEB5EBAD9030855590E6BD839EEDDCA33",
-  "size": 168781675,
+  "title": "v1.0.3 真串联首领接力 + 跨服提前重做动态隔离 + 挂机识别与事件档位修复",
+  "notes": "## [1.0.3] - 2026-12-30\n\n### 修复\n- **多队接力首领真串联评估（`BossHpByEnemyId`）**：`sim/request.py`、`sim/simulator.py`、`judge/search.py`、`judge/boss.py`、`judge/judge.py` 全面接入 `BossHpByEnemyId` 按种子逐队继承主敌人剩血真实串联模拟（含排他 ★5 EX 重评与链路+剩血键缓存隔离）；服务端不支持时自动降级为多种子 P25 保守掉血相加估算，彻底移除将 `team_reliability` 当作接力胜率的虚高缺陷。\n- **日服提前重做角色动态隔离与陈旧血量防误记**：`tw_compat.py` 新增 `detect_tw_ahead_units()` 自动比对 `jp*.db` 与 `redive_tw.db`，动态剔除日服已大幅重做但台服尚未实装的 5 名角色（`106901` 霸瞳皇帝、`108701` 新年日和、`108801` 新年优衣、`108901` 新年怜、`118501` 花凜，台服更新后自动解禁），消除愤怒巨龙/美空等关卡因日服 4 倍重做数据导致的虚高翻车；`maze/battle.py`、`maze/state.py`、`judge/misses.py` 记录最后血量剩余秒 `hp_rem` 与陈旧标记 `hp_stale`（距终局 >15 游戏秒），在日志与 `boss_miss` 注明「中途读数（剩余 Xs 时）」，避免巨熊召唤物或特效遮挡血条误导撤退与失信记录。\n- **商店「錯誤 已逾時」拦截修复与 2 小时重登滑动窗（P4）**：`ops/afk.py` 对话框取字改为水平+垂直双向裁剪（`x ∈ [320, 960]`），且将安全非付费网络按钮（「重试」「前往标题」）优先于 `PAY_WORDS`，彻底消除商店背景「購買」拦住「錯誤 已逾時」弹窗；`MAX_EPISODES` 改为 2 小时滑动时间窗，避免长时连跑误暂停。\n- **开屏等待与战斗画面双区域防误认（P6）**：`ops/afk.py` 将 `SPLASH_WAIT` 提前至 `if not recovering:` 之前，防止手动回标题时误点 So-net 开屏；`tw_compat.py` 强制整页学习模板 `std ≥ 35`、每类上限 10 条、启动自动剪枝旧垃圾模板，并为 `battle` 启用右上角 `MENU + UB即時發動` 双区域联合校验，彻底根除标题画面蓝天被误认成「战斗中」。\n- **事件强敌高一档（`area+1`）关卡档位校准（P2）**：`sim/gamedata.py`、`ops/vision/enemy.py`、`maze/battle.py`、`judge/judge.py` 补齐敌人 `level` 读取与「战斗准备」Lv/最大 HP 识别，事件强敌或实机血量/等级与当前层不符时自动扩展至 `[s.area, min(5, s.area+1)]` 精准匹配（并保留战败 `hp_top` 二次校准兜底）。\n\n---",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.3/pcr-arena-helper-v1.0.3-win-x64.zip",
+  "sha256": "DF82E2292EDDDF20772E1723622E72D7963F9B97395974960A4421BEC4710959",
+  "size": 172440847,
   "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA"
 }
