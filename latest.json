@@ -1,10 +1,30 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "date": "2026-12-31",
-  "title": "v1.0.6 下载等待计时残留修复",
-  "notes": "## [1.0.6] - 2026-12-31\n\n### 修复\n- **挂机恢复下载等待计时残留**：在 `Recovery.done()` 及识别回正常页面后再次进入 `Recovery.try_fix()` 时清零 `wait_since` / `wait_said`，避免上一次下载等待的计时残留导致后续再次遇到下载画面时立刻按“已下载 10 分钟”安全暂停；超时提示同步改为显示本次实际等待分钟数。\n\n---",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.6/pcr-arena-helper-v1.0.6-win-x64.zip",
-  "sha256": "1ABA63DE94A75030211D12F3206D545EBAC963FD2EE8EF1BA63FE417534ABD5B",
-  "size": 168166460,
-  "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA"
+  "title": "v1.0.7 按文件增量更新",
+  "notes": "## [1.0.7] - 2026-12-31\n\n### 新增\n- **按文件增量更新（方案 A'）**：`latest.json` 保留原有完整包字段并新增轻量 `deltas` 数组（`from_version`、`package_url`、`sha256`、`size`）；客户端仅在 `from_version == APP_VERSION`、本地 `_internal/` 存在且增量体积小于完整包 65% 时优先下载单个 `delta.zip`，旧客户端忽略 `deltas` 继续走完整包，`v1.0.6 → v1.0.7` 首次仍走完整包。\n- **增量校验与自动回退**：下载后先校验 `delta.zip` 整包 SHA256/体积，解压前解析 `delta_manifest.json` 并严格核对 `from_version/to_version`、`upsert` 旧哈希、`delete` 旧哈希、新增文件 `old_sha256: null` 的幂等条件、未变文件 `path + size` 清单；路径大小写重复、`upsert`/`delete` 重叠、路径越界/符号链接、白名单外文件一律拒绝并自动回退完整包。\n- **PowerShell 增量替换模式**：更新器新增 `mode=\"delta\"`，严禁整目录删除 `_internal`；按清单逐文件备份并登记覆盖/新增/删除三类账本，失败按账本逆序精确回滚，`公主连结助手.exe` 最后替换并带 5×300ms 占用重试，新增目录强制创建、全路径使用 `-LiteralPath`，成功后仅保留最近 3 份备份。\n- **发布脚本与本地防呆**：新增增量包发布辅助脚本，按本地缓存的最近 2~3 个完整包生成 `delta.zip`，缺失旧基线不阻塞发版，增量超过完整包体积 60% 自动跳过；本地手动选择到 `delta.zip` 时提示“这是增量更新包，请用在线更新或选择完整包”。\n\n---",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-v1.0.7-win-x64.zip",
+  "sha256": "9487FC1000559695634B26894821E0CFA4574838BB9FC2578EFDB6C4A9FF08A1",
+  "size": 168860212,
+  "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA",
+  "deltas": [
+    {
+      "from_version": "1.0.6",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.6-to-v1.0.7-win-x64.zip",
+      "sha256": "80F08C5BCADBBCF12380E46DFB472D4456FB135B56976378091B1E51729B2591",
+      "size": 16793186
+    },
+    {
+      "from_version": "1.0.5",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.5-to-v1.0.7-win-x64.zip",
+      "sha256": "4A750D27AD9BC2397AE2FB7C4BD8E66562BCBED5EFFD9102846C2BDF6C546CC3",
+      "size": 17079460
+    },
+    {
+      "from_version": "1.0.3",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.3-to-v1.0.7-win-x64.zip",
+      "sha256": "7D05C1A87F6247EF4877D8A1882D3512AD922911A97779B8658A144F3548D5E9",
+      "size": 17147852
+    }
+  ]
 }
