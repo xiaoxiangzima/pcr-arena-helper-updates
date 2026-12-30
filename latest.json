@@ -1,10 +1,10 @@
 {
-  "version": "1.0.5",
-  "date": "2026-12-30",
-  "title": "v1.0.5 主程序/模拟器全局自动更新提示 + 台服 NPC 数据驱动与战前预热加速",
-  "notes": "## [1.0.5] - 2026-12-30\n\n### 新增\n- **主程序全局自动更新提示**：应用启动即后台静默检查更新（绝不阻塞界面、不自动下载或安装），停留期间每 30 分钟及窗口重新聚焦时节流复查（5 分钟冷却，失败静默）；检测到新版本时在竞技场/碎片/迷宫任意页面顶部展示非阻塞更新横幅与标题栏红点，点击直接进入现有更新弹窗；支持「忽略此版本」本地记忆避免重复打扰，有更新版本时自动再次出现。\n- **战斗模拟引擎全局自动更新提示**：不再局限于进入迷宫页才检查，启动即后台预检并在全局定时/聚焦节流刷新；任意页面均可感知 `sim_update_available` 并展示全局更新横幅与快捷入口（含版本、更新说明与「立即更新模拟器」直达现有下载校验流程），检查失败完全静默且不影响迷宫运行。\n- **公开在线更新包补齐（含 v1.0.4 全部修复与提速）**：随包打入 `data/labyrinth_npc_tw.json`，完整涵盖台服 NPC 数据驱动基线、`borrowed` 单调累积防抖、`battle_ready` 零额外墙钟预热 `pre_fight`、批量/竞速 2-swap 提速与 `OPENBLAS_NUM_THREADS=1` 防退化。\n\n---",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.5/pcr-arena-helper-v1.0.5-win-x64.zip",
-  "sha256": "0D14F61B1BD15B38E7B0BD10894EE9D880C9492956A1ED41724327C47640DEC5",
-  "size": 168831882,
+  "version": "1.0.6",
+  "date": "2026-12-31",
+  "title": "v1.0.6 下载等待计时残留修复",
+  "notes": "## [1.0.6] - 2026-12-31\n\n### 修复\n- **挂机恢复下载等待计时残留**：在 `Recovery.done()` 及识别回正常页面后再次进入 `Recovery.try_fix()` 时清零 `wait_since` / `wait_said`，避免上一次下载等待的计时残留导致后续再次遇到下载画面时立刻按“已下载 10 分钟”安全暂停；超时提示同步改为显示本次实际等待分钟数。\n\n---",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.6/pcr-arena-helper-v1.0.6-win-x64.zip",
+  "sha256": "1ABA63DE94A75030211D12F3206D545EBAC963FD2EE8EF1BA63FE417534ABD5B",
+  "size": 168166460,
   "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA"
 }
