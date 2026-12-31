@@ -1,30 +1,30 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "date": "2026-12-31",
-  "title": "v1.0.7 按文件增量更新",
-  "notes": "## [1.0.7] - 2026-12-31\n\n### 新增\n- **按文件增量更新（方案 A'）**：`latest.json` 保留原有完整包字段并新增轻量 `deltas` 数组（`from_version`、`package_url`、`sha256`、`size`）；客户端仅在 `from_version == APP_VERSION`、本地 `_internal/` 存在且增量体积小于完整包 65% 时优先下载单个 `delta.zip`，旧客户端忽略 `deltas` 继续走完整包，`v1.0.6 → v1.0.7` 首次仍走完整包。\n- **增量校验与自动回退**：下载后先校验 `delta.zip` 整包 SHA256/体积，解压前解析 `delta_manifest.json` 并严格核对 `from_version/to_version`、`upsert` 旧哈希、`delete` 旧哈希、新增文件 `old_sha256: null` 的幂等条件、未变文件 `path + size` 清单；路径大小写重复、`upsert`/`delete` 重叠、路径越界/符号链接、白名单外文件一律拒绝并自动回退完整包。\n- **PowerShell 增量替换模式**：更新器新增 `mode=\"delta\"`，严禁整目录删除 `_internal`；按清单逐文件备份并登记覆盖/新增/删除三类账本，失败按账本逆序精确回滚，`公主连结助手.exe` 最后替换并带 5×300ms 占用重试，新增目录强制创建、全路径使用 `-LiteralPath`，成功后仅保留最近 3 份备份。\n- **发布脚本与本地防呆**：新增增量包发布辅助脚本，按本地缓存的最近 2~3 个完整包生成 `delta.zip`，缺失旧基线不阻塞发版，增量超过完整包体积 60% 自动跳过；本地手动选择到 `delta.zip` 时提示“这是增量更新包，请用在线更新或选择完整包”。\n\n---",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-v1.0.7-win-x64.zip",
-  "sha256": "9487FC1000559695634B26894821E0CFA4574838BB9FC2578EFDB6C4A9FF08A1",
-  "size": 168860212,
+  "title": "v1.0.8 台服无奖励弹窗识别加固",
+  "notes": "## [1.0.8] - 2026-12-31\n### 修复\n- **台服「確認／無法獲得獎勵」弹窗被坏学习缓存抢占**：旧版可能把该弹窗的蓝色标题「確認」误学成 `dlg_end`（结束确认），之后标题模板以接近 1.0 的相似度直接命中，绕过 OCR 双条件复核并触发「结束确认里既没看到返还通行证也没看到无法获得报酬」安全暂停。现在加载 `tw_learned_titles` 时自动忽略 OCR 只读到「确认」且不含「结束」的 `dlg_end` 坏模板，写入学习缓存时也拒绝再学同类条目；同时 `dlg_end` 模板命中后会先做台服标题+正文复核，正文明确为「无法获得奖励」时改判 `dlg_no_reward` 并正常点掉弹窗，真正的「結束確認」弹窗保持原识别不变。\n- **兼容已有脏缓存升级**：修复在读取旧缓存时生效，客户端在线更新（更新器按设计不改 `cache/`）后无需手动删除 `tw_learned_titles.json/.npz` 即可恢复识别。",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-v1.0.8-win-x64.zip",
+  "sha256": "DC37713C9EF61CA3C5AB72EBC9FE275B49ABC7435C64D48B891D711DE3D211DE",
+  "size": 168860697,
   "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA",
   "deltas": [
     {
+      "from_version": "1.0.7",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.7-to-v1.0.8-win-x64.zip",
+      "sha256": "5C468B4433F763A4F6BFFB914FF5228ADF465625ADDA62FB215FB13767BF7029",
+      "size": 16793670
+    },
+    {
       "from_version": "1.0.6",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.6-to-v1.0.7-win-x64.zip",
-      "sha256": "80F08C5BCADBBCF12380E46DFB472D4456FB135B56976378091B1E51729B2591",
-      "size": 16793186
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.6-to-v1.0.8-win-x64.zip",
+      "sha256": "CA020CEB53E811A11FB65ED4186206988AB26188F486E85EFF673BA3AB4E7FD5",
+      "size": 16793677
     },
     {
       "from_version": "1.0.5",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.5-to-v1.0.7-win-x64.zip",
-      "sha256": "4A750D27AD9BC2397AE2FB7C4BD8E66562BCBED5EFFD9102846C2BDF6C546CC3",
-      "size": 17079460
-    },
-    {
-      "from_version": "1.0.3",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.7/pcr-arena-helper-delta-v1.0.3-to-v1.0.7-win-x64.zip",
-      "sha256": "7D05C1A87F6247EF4877D8A1882D3512AD922911A97779B8658A144F3548D5E9",
-      "size": 17147852
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.5-to-v1.0.8-win-x64.zip",
+      "sha256": "27E44DDB8F27441679FD34F3DBCAEA5FD2F07CFED1D3B60E7DD789810D766A08",
+      "size": 17079949
     }
   ]
 }
