@@ -1,30 +1,30 @@
 {
-  "version": "1.0.8",
+  "version": "1.1.0",
   "date": "2026-12-31",
-  "title": "v1.0.8 台服无奖励弹窗识别加固",
-  "notes": "## [1.0.8] - 2026-12-31\n### 修复\n- **台服「確認／無法獲得獎勵」弹窗被坏学习缓存抢占**：旧版可能把该弹窗的蓝色标题「確認」误学成 `dlg_end`（结束确认），之后标题模板以接近 1.0 的相似度直接命中，绕过 OCR 双条件复核并触发「结束确认里既没看到返还通行证也没看到无法获得报酬」安全暂停。现在加载 `tw_learned_titles` 时自动忽略 OCR 只读到「确认」且不含「结束」的 `dlg_end` 坏模板，写入学习缓存时也拒绝再学同类条目；同时 `dlg_end` 模板命中后会先做台服标题+正文复核，正文明确为「无法获得奖励」时改判 `dlg_no_reward` 并正常点掉弹窗，真正的「結束確認」弹窗保持原识别不变。\n- **兼容已有脏缓存升级**：修复在读取旧缓存时生效，客户端在线更新（更新器按设计不改 `cache/`）后无需手动删除 `tw_learned_titles.json/.npz` 即可恢复识别。",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-v1.0.8-win-x64.zip",
-  "sha256": "DC37713C9EF61CA3C5AB72EBC9FE275B49ABC7435C64D48B891D711DE3D211DE",
-  "size": 168860697,
+  "title": "v1.1.0 同属优先两阶段选队",
+  "notes": "## [1.1.0] - 2026-12-31\n### 新增\n- **战斗模拟同属优先两阶段选队**：普通/极难战斗先评估纯同属候选队（最多 8 支、最多占本轮 35% 预算），求稳模式（robust）同属队多种子全胜即早停收工；未达标或竞速模式（speed）自动回退原有跨属搜索，保留跨属兜底、不锁死同属。单队首领同样采用同属先发，多队接力首领与最终首领保持原搜索、不早停不锁同属。\n- **实测收益**：固定种子离线 speed A/B（90 场景×两档预算）胜率保持 100%，均衡场景平均快 0.74~0.94 秒、同属强场景快约 21.4 秒，同属弱兜底场景仅慢 0.23~0.46 秒；隔离实机 d8 robust 3 圈零报错，纯同属队在极难战斗多次于阶段一 0.2~0.5 秒全胜早停；d7 speed 新旧实机同配置单圈对照新版快 70.3 秒、效率 +2.18%，纯同属首发队 3/16 → 11/14。",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.0/pcr-arena-helper-v1.1.0-win-x64.zip",
+  "sha256": "E787133D4830A77C4815742120E1F5CFD7C1C452079FA583328EE892D9075EA4",
+  "size": 168863086,
   "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA",
   "deltas": [
     {
+      "from_version": "1.0.8",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.0/pcr-arena-helper-delta-v1.0.8-to-v1.1.0-win-x64.zip",
+      "sha256": "FE79925CA13006EEA5F40198462907973D197114E273A6D944F3EFC025AA841F",
+      "size": 16796058
+    },
+    {
       "from_version": "1.0.7",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.7-to-v1.0.8-win-x64.zip",
-      "sha256": "5C468B4433F763A4F6BFFB914FF5228ADF465625ADDA62FB215FB13767BF7029",
-      "size": 16793670
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.0/pcr-arena-helper-delta-v1.0.7-to-v1.1.0-win-x64.zip",
+      "sha256": "C9F2F21D1C1AE58DB8B85FCA75F9B52897F026C77340BF6BCAEA28808BAFF31B",
+      "size": 16796056
     },
     {
       "from_version": "1.0.6",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.6-to-v1.0.8-win-x64.zip",
-      "sha256": "CA020CEB53E811A11FB65ED4186206988AB26188F486E85EFF673BA3AB4E7FD5",
-      "size": 16793677
-    },
-    {
-      "from_version": "1.0.5",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.0.8/pcr-arena-helper-delta-v1.0.5-to-v1.0.8-win-x64.zip",
-      "sha256": "27E44DDB8F27441679FD34F3DBCAEA5FD2F07CFED1D3B60E7DD789810D766A08",
-      "size": 17079949
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.0/pcr-arena-helper-delta-v1.0.6-to-v1.1.0-win-x64.zip",
+      "sha256": "0CA39A979DE8E5378D034FE52BD12F21F57A3FA79A959C947EB76D81020DFA73",
+      "size": 16796061
     }
   ]
 }
