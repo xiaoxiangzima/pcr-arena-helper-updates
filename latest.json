@@ -1,30 +1,30 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "date": "2027-01-01",
-  "title": "v1.1.1 台服模拟器修复",
-  "notes": "## [1.1.1] - 2027-01-01\n\n修复台服模拟器误读不完整数据库导致迷宫遗物识别异常的问题。\n\n### 修复\n- 台服模拟器固定使用已验证的数据库与模拟引擎，不再误读不完整的更新文件，迷宫遗物恢复正常识别。\n- 程序更新失败会自动恢复旧版本并重新打开；需要整套包更新时会明确提示，避免单独更新主程序后无法启动。\n\n### 体验优化\n- 启动时会继续检查本项目的更新仓库，有新版本仅提示、不自动下载；不会连接官方上游，也不会改动账号、练度、缓存和模拟器目录。\n\n### 说明\n- 竞技场与碎片规划模块保持原逻辑，不受本次调整影响。",
-  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.1/pcr-arena-helper-v1.1.1-win-x64.zip",
-  "sha256": "E1E337C017DA2C7655B465A5A0EFC62EB3D9339FFE7FE11634A58FEF9716667D",
-  "size": 168898828,
-  "sim_sha256": "83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA",
+  "title": "v1.2.0 模拟引擎合并与估算修正",
+  "notes": "## [1.2.0] - 2027-01-01\n\n合并新版模拟引擎并修正估算口径，让战斗预测更贴近台服实战。\n\n### 修复\n- 修复老虎机「再较量一次」收手后弹出「无法获得奖励」被误判为无票并自动停止的问题，点掉提示后继续。\n- 修复首领战失败后画面偶尔被当成等待中、卡住后停止的问题，失败后正常继续换队或撤退流程。\n- 修正模拟时大师技能和特别装备的估算方式，避免预测伤害和胜率虚高。\n- 固定使用台服已验证的数据和配套引擎，更新后不会混入残缺数据。\n\n### 说明\n- 此版本需要整套包更新；账号、缓存和日志会保留。\n- 模拟改用更保守的估算口径，同一队伍的预测伤害和胜率可能比旧版低，这是校正后的正常结果。",
+  "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.2.0/pcr-arena-helper-v1.2.0-win-x64.zip",
+  "sha256": "511A2FB60FEE3AB4A88E28D2DA47CB63971297C504790CE53BCD0AE58B4AFE60",
+  "size": 168899805,
+  "sim_sha256": "4BD12BE83E78C0DE2DB48261A260AF01F30297AA0007D0C1FD8EDE699DE24A90",
   "deltas": [
     {
+      "from_version": "1.1.1",
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.2.0/pcr-arena-helper-delta-v1.1.1-to-v1.2.0-win-x64.zip",
+      "sha256": "88A1C627F371BD2D153CBA0E549EB20D65025673EC6AA2AEE106DF58C681C7D1",
+      "size": 16840209
+    },
+    {
       "from_version": "1.1.0",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.1/pcr-arena-helper-delta-v1.1.0-to-v1.1.1-win-x64.zip",
-      "sha256": "816735C15987372A3AB9B4C8EF77A024C04D5CA3AA071A262A8E870F2AC3BDE8",
-      "size": 16899681
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.2.0/pcr-arena-helper-delta-v1.1.0-to-v1.2.0-win-x64.zip",
+      "sha256": "2C355502DBFA14BEF4A57948A5A16E17FAA0DFFBAB7439DACB91AA078EFB2CF9",
+      "size": 16908279
     },
     {
       "from_version": "1.0.8",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.1/pcr-arena-helper-delta-v1.0.8-to-v1.1.1-win-x64.zip",
-      "sha256": "BE0AD21BD6B02E5E58483E0DF5F4A73303AF70B694E7B47333266E0AF19324B8",
-      "size": 16899687
-    },
-    {
-      "from_version": "1.0.7",
-      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.1/pcr-arena-helper-delta-v1.0.7-to-v1.1.1-win-x64.zip",
-      "sha256": "2777538FC5B6FD0DCB6EE3CD7FB657EB89885314EADF1C05E50EE5711C041605",
-      "size": 16899683
+      "package_url": "https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.2.0/pcr-arena-helper-delta-v1.0.8-to-v1.2.0-win-x64.zip",
+      "sha256": "7283F7CC1A7D359551A406367C21CD25FA3E946729913BE7D0F760CB7DF7681B",
+      "size": 16908282
     }
   ]
 }

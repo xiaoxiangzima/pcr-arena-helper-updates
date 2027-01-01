@@ -2,24 +2,26 @@
 
 《公主连结 Re:Dive》台服桌面助手的官方更新页，用于发布可执行更新包与版本清单，**不包含任何源代码**。
 
-## 当前最新版本：`v1.1.1`（2027-01-01）
+## 当前最新版本：`v1.2.0`（2027-01-01）
 
-修复台服模拟器误读不完整数据库导致迷宫遗物识别异常的问题。
+合并新版模拟引擎并修正估算口径，让战斗预测更贴近台服实战。
 
-- 台服模拟器固定使用已验证的数据库与模拟引擎，不再误读不完整的更新文件，迷宫遗物恢复正常识别。
-- 程序更新失败会自动恢复旧版本并重新打开；需要整套包更新时会明确提示，避免单独更新主程序后无法启动。
-- 启动时会继续检查本项目更新仓库，有新版本仅提示、不自动下载；不会连接官方上游，也不会改动账号、练度、缓存和模拟器目录。
-- 竞技场与碎片规划模块保持原逻辑，不受本次调整影响。
+- 修复老虎机「再较量一次」收手后弹出「无法获得奖励」被误判为无票并自动停止的问题，点掉提示后继续。
+- 修复首领战失败后画面偶尔被当成等待中、卡住后停止的问题，失败后正常继续换队或撤退流程。
+- 修正模拟时大师技能和特别装备的估算方式，避免预测伤害和胜率虚高。
+- 固定使用台服已验证的数据和配套引擎，更新后不会混入残缺数据。
+- 此版本需要整套包更新；账号、缓存和日志会保留。
+- 模拟改用更保守的估算口径，同一队伍的预测伤害和胜率可能比旧版低，这是校正后的正常结果。
 
 ## 下载与校验
 
 - **主更新清单（Releases，无 raw 缓存延迟）**：`https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/latest/download/latest.json`
 - **备用更新清单（raw）**：`https://raw.githubusercontent.com/xiaoxiangzima/pcr-arena-helper-updates/main/latest.json`
-- **完整更新包**：`https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.1.1/pcr-arena-helper-v1.1.1-win-x64.zip`
-- **完整包大小**：`168898828` 字节
-- **完整包 SHA256**：`E1E337C017DA2C7655B465A5A0EFC62EB3D9339FFE7FE11634A58FEF9716667D`
-- **增量包（v1.1.0 → v1.1.1）**：`16899681` 字节，SHA256 `816735C15987372A3AB9B4C8EF77A024C04D5CA3AA071A262A8E870F2AC3BDE8`
-- **增量包（v1.0.8 → v1.1.1）**：`16899687` 字节，SHA256 `BE0AD21BD6B02E5E58483E0DF5F4A73303AF70B694E7B47333266E0AF19324B8`
-- **增量包（v1.0.7 → v1.1.1）**：`16899683` 字节，SHA256 `2777538FC5B6FD0DCB6EE3CD7FB657EB89885314EADF1C05E50EE5711C041605`
-- **配套模拟器 DLL SHA256**：`83F6A43B3C45EF99A1C536A679AE644F20AEFF8886E27079B39C2B0B29EC45EA`
+- **完整更新包**：`https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/v1.2.0/pcr-arena-helper-v1.2.0-win-x64.zip`
+- **完整包大小**：`168899805` 字节
+- **完整包 SHA256**：`511A2FB60FEE3AB4A88E28D2DA47CB63971297C504790CE53BCD0AE58B4AFE60`
+- **增量包（v1.1.1 → v1.2.0）**：`16840209` 字节，SHA256 `88A1C627F371BD2D153CBA0E549EB20D65025673EC6AA2AEE106DF58C681C7D1`
+- **增量包（v1.1.0 → v1.2.0）**：`16908279` 字节，SHA256 `2C355502DBFA14BEF4A57948A5A16E17FAA0DFFBAB7439DACB91AA078EFB2CF9`
+- **增量包（v1.0.8 → v1.2.0）**：`16908282` 字节，SHA256 `7283F7CC1A7D359551A406367C21CD25FA3E946729913BE7D0F760CB7DF7681B`
+- **配套模拟器 DLL SHA256**：`4BD12BE83E78C0DE2DB48261A260AF01F30297AA0007D0C1FD8EDE699DE24A90`
 - **模拟器独立更新清单**：`https://github.com/xiaoxiangzima/pcr-arena-helper-updates/releases/download/sim-assets/sim_latest.json`
